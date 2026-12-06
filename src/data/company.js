@@ -32,13 +32,16 @@ export const site = {
 export const company = {
   name: 'AtoZ Engraving Company',
   shortName: 'AtoZ Engraving',
-  // Brand mark — engraved groove + diamond stylus tip (navy #101B2D /
-  // gold #F4B323, matches design tokens). Designed in-house, approved
-  // 14 Oct 2026. Full lockup = logo-mark.svg + text wordmark.
+  // Brand lockup — full AtoZ ENGRAVING artwork (gear + drill + wordmark,
+  // black field). Source: images/Logo.jpeg, served from public/logo.jpeg.
+  // Approved for site use. Prefer this at display sizes; the small
+  // engraved-line mark (logo-mark.svg) remains available for favicon-scale use.
   logo: {
     status: 'confirmed', // confirmed | pending
-    src: '/logo-mark.svg',
-    alt: 'AtoZ Engraving engraved-line mark',
+    src: '/logo.jpeg',
+    alt: 'AtoZ Engraving — engraved metal wordmark with gear and drill motif',
+    width: 1607,
+    height: 979,
   },
   // Draft hero copy — neutral, no unverified claims (machine types,
   // tolerances, turnaround times, and industries served are banned).

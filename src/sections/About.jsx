@@ -4,11 +4,14 @@ import Reveal from '../components/Reveal.jsx'
 import { company } from '../data/company.js'
 
 /**
- * Designed placeholder standing in for real workshop photography.
- * A brass-plate mock (pure CSS/SVG decoration) — honest, on-theme,
- * and explicitly captioned. Never presented as a real product photo.
+ * Company lockup plate — real brand artwork (images/Logo.jpeg →
+ * public/logo.jpeg) framed like a mounted brass plate. Decorative
+ * presentation only; alt text carries the accessible name.
  */
-function NameplatePlaceholder() {
+function LogoPlate() {
+  const { src, alt, width, height } = company.logo
+  if (company.logo.status !== 'confirmed' || !src) return null
+
   return (
     <figure className="card-surface card-static relative overflow-hidden p-8 sm:p-10" data-speed="1.05">
       {/* Corner screws */}
@@ -17,21 +20,20 @@ function NameplatePlaceholder() {
       <span aria-hidden="true" className="absolute bottom-3 left-3 size-1.5 rounded-full bg-line" />
       <span aria-hidden="true" className="absolute bottom-3 right-3 size-1.5 rounded-full bg-line" />
 
-      <div
-        aria-hidden="true"
-        className="relative mx-auto flex max-w-xs flex-col items-center gap-4 rounded-md border border-gold-deep/60 bg-gradient-to-b from-navy-soft to-navy px-8 py-10 shadow-[inset_0_1px_0_rgba(244,179,35,0.25)]"
-      >
-        <span className="font-display text-xl font-extrabold tracking-tight text-white">
-          AtoZ <span className="text-gold">Engraving</span>
-        </span>
-        <span className="h-px w-14 bg-gold/50" />
-        <span className="h-px w-20 bg-white/15" />
-        <span className="h-px w-16 bg-white/15" />
+      <div className="relative mx-auto flex max-w-xs flex-col items-center rounded-md border border-gold-deep/60 bg-gradient-to-b from-navy-soft to-navy p-4 shadow-[inset_0_1px_0_rgba(244,179,35,0.25)]">
+        <img
+          src={src}
+          alt={alt}
+          width={width ?? 1607}
+          height={height ?? 979}
+          decoding="async"
+          className="h-auto w-full rounded-sm"
+        />
       </div>
 
       <figcaption className="mt-6 text-center text-xs text-muted">
-        Nameplate mock-up — workshop photography will replace this once approved images are
-        available.
+        AtoZ Engraving company lockup — workshop photography will sit alongside this once
+        approved images are available.
       </figcaption>
     </figure>
   )
@@ -56,7 +58,7 @@ export default function About() {
           </div>
 
           <Reveal variant="right" className="lg:col-span-5">
-            <NameplatePlaceholder />
+            <LogoPlate />
           </Reveal>
         </div>
       </Container>

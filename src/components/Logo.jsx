@@ -1,19 +1,25 @@
 import { company } from '../data/company.js'
 
 /**
- * Brand mark shown beside the text wordmark (Navbar, Footer).
+ * Brand lockup image (full AtoZ ENGRAVING artwork).
+ * Aspect comes from company.logo (width/height) — never force square.
  * Renders nothing until the logo is confirmed in company.js —
  * pending fields are treated as "no data" per TRD §11.
+ *
+ * Pass decorative={false} when the image is the only label (alt applies).
+ * Default decorative=true sits beside a visible text wordmark.
  */
-export default function Logo({ className = 'size-7', decorative = true }) {
+export default function Logo({ className = 'h-9 w-auto', decorative = true }) {
   if (company.logo.status !== 'confirmed' || !company.logo.src) return null
+  const { src, alt, width, height } = company.logo
   return (
     <img
-      src={company.logo.src}
-      alt={decorative ? '' : company.logo.alt}
+      src={src}
+      alt={decorative ? '' : alt}
       aria-hidden={decorative ? 'true' : undefined}
-      width={28}
-      height={28}
+      width={width ?? 1607}
+      height={height ?? 979}
+      decoding="async"
       className={`inline-block shrink-0 ${className}`}
     />
   )

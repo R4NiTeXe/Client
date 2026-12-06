@@ -26,10 +26,13 @@ export default function Footer() {
       <Container className="flex flex-col gap-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col gap-2">
-            <span className="wordmark inline-flex items-center gap-2 text-lg text-white">
-              <Logo className="size-7" />
-              AtoZ <span className="text-gold">Engraving</span>
-            </span>
+            <a
+              href="#home"
+              className="inline-flex items-center"
+              aria-label="AtoZ Engraving — home"
+            >
+              <Logo className="h-10 w-auto rounded-sm" decorative={false} />
+            </a>
             <p className="max-w-xs text-sm text-white/60">{company.shortName} — engraving services.</p>
           </div>
 
