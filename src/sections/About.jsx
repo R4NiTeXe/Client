@@ -32,8 +32,7 @@ function LogoPlate() {
       </div>
 
       <figcaption className="mt-5 text-center text-xs text-muted">
-        AtoZ Engraving company lockup — workshop photography will sit alongside this once
-        approved images are available.
+        AtoZ Engraving Company — brand lockup
       </figcaption>
     </figure>
   )
