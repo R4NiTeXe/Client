@@ -19,11 +19,11 @@ function Wordmark() {
   return (
     <a
       href="#home"
-      className="inline-flex items-center"
+      className="inline-flex max-w-[46vw] items-center sm:max-w-none"
       aria-label="AtoZ Engraving — home"
     >
-      {/* Full lockup carries the brand name — no separate text beside it */}
-      <Logo className="h-9 w-auto rounded-sm sm:h-10" decorative={false} />
+      {/* Full lockup (transparent field) — no separate text beside it */}
+      <Logo className="h-9 w-auto sm:h-10 md:h-11" decorative={false} />
     </a>
   )
 }

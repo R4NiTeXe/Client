@@ -32,16 +32,16 @@ export const site = {
 export const company = {
   name: 'AtoZ Engraving Company',
   shortName: 'AtoZ Engraving',
-  // Brand lockup — full AtoZ ENGRAVING artwork (gear + drill + wordmark,
-  // black field). Source: images/Logo.jpeg, served from public/logo.jpeg.
-  // Approved for site use. Prefer this at display sizes; the small
-  // engraved-line mark (logo-mark.svg) remains available for favicon-scale use.
+  // Brand lockup — full AtoZ ENGRAVING artwork (gear + drill + wordmark).
+  // Source: images/Logo.jpeg → public/logo.png (black field keyed to
+  // transparent so it sits cleanly on navy/deep surfaces).
+  // Approved for site use. Favicon/PWA icons are square crops in public/.
   logo: {
     status: 'confirmed', // confirmed | pending
-    src: '/logo.jpeg',
+    src: '/logo.png',
     alt: 'AtoZ Engraving — engraved metal wordmark with gear and drill motif',
     width: 1607,
-    height: 979,
+    height: 962,
   },
   // Draft hero copy — neutral, no unverified claims (machine types,
   // tolerances, turnaround times, and industries served are banned).

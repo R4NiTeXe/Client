@@ -5,33 +5,33 @@ import { company } from '../data/company.js'
 
 /**
  * Company lockup plate — real brand artwork (images/Logo.jpeg →
- * public/logo.jpeg) framed like a mounted brass plate. Decorative
- * presentation only; alt text carries the accessible name.
+ * public/logo.png, transparent field) framed like a mounted brass plate.
+ * Decorative presentation only; alt text carries the accessible name.
  */
 function LogoPlate() {
   const { src, alt, width, height } = company.logo
   if (company.logo.status !== 'confirmed' || !src) return null
 
   return (
-    <figure className="card-surface card-static relative overflow-hidden p-8 sm:p-10" data-speed="1.05">
+    <figure className="card-surface card-static relative overflow-hidden p-6 sm:p-8" data-speed="1.05">
       {/* Corner screws */}
       <span aria-hidden="true" className="absolute left-3 top-3 size-1.5 rounded-full bg-line" />
       <span aria-hidden="true" className="absolute right-3 top-3 size-1.5 rounded-full bg-line" />
       <span aria-hidden="true" className="absolute bottom-3 left-3 size-1.5 rounded-full bg-line" />
       <span aria-hidden="true" className="absolute bottom-3 right-3 size-1.5 rounded-full bg-line" />
 
-      <div className="relative mx-auto flex max-w-xs flex-col items-center rounded-md border border-gold-deep/60 bg-gradient-to-b from-navy-soft to-navy p-4 shadow-[inset_0_1px_0_rgba(244,179,35,0.25)]">
+      <div className="relative mx-auto flex w-full max-w-sm items-center justify-center rounded-md border border-gold-deep/60 bg-gradient-to-b from-navy-soft to-navy px-5 py-6 shadow-[inset_0_1px_0_rgba(244,179,35,0.25)] sm:px-7 sm:py-8">
         <img
           src={src}
           alt={alt}
           width={width ?? 1607}
-          height={height ?? 979}
+          height={height ?? 962}
           decoding="async"
-          className="h-auto w-full rounded-sm"
+          className="h-auto w-full max-w-[18rem] sm:max-w-[20rem]"
         />
       </div>
 
-      <figcaption className="mt-6 text-center text-xs text-muted">
+      <figcaption className="mt-5 text-center text-xs text-muted">
         AtoZ Engraving company lockup — workshop photography will sit alongside this once
         approved images are available.
       </figcaption>

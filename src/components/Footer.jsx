@@ -25,13 +25,13 @@ export default function Footer() {
       <div aria-hidden="true" className="hairline-engraved absolute inset-x-0 top-0 h-px" />
       <Container className="flex flex-col gap-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-3">
             <a
               href="#home"
-              className="inline-flex items-center"
+              className="inline-flex max-w-[70vw] items-center sm:max-w-none"
               aria-label="AtoZ Engraving — home"
             >
-              <Logo className="h-10 w-auto rounded-sm" decorative={false} />
+              <Logo className="h-10 w-auto sm:h-12" decorative={false} />
             </a>
             <p className="max-w-xs text-sm text-white/60">{company.shortName} — engraving services.</p>
           </div>
