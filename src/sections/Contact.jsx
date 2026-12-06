@@ -84,8 +84,10 @@ function ContactCard({
 
   if (!confirmed) {
     return (
-      <li aria-disabled="true" className="opacity-80">
-        <div className={className}>{body}</div>
+      <li aria-disabled="true" className="cursor-not-allowed opacity-60 select-none">
+        <div className="card-surface card-static flex h-full w-full items-start gap-4 p-5 text-left">
+          {body}
+        </div>
       </li>
     )
   }
@@ -213,7 +215,6 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer noopener"
               className="group relative block"
-              aria-label="Open AtoZ Engraving Company in Google Maps"
             >
               <iframe
                 title="Map showing AtoZ Engraving Company — Muchi Bazar Clock Tower, Ultodanga, Kolkata"

@@ -1,46 +1,31 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------
-   daisyUI — used selectively (menu/drawer, utility consistency).
-   One custom brand theme; all default themes disabled.
+   Self-hosted fonts (latin subset, variable) — no third-party
+   render-blocking requests. Files in public/fonts/, served with
+   long cache by the static host. font-display: swap keeps text
+   visible while bytes stream in.
 ------------------------------------------------------------------ */
-@plugin 'daisyui' {
-  themes: false;
-  logs: false;
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/Inter-roman-var.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@plugin 'daisyui/theme' {
-  name: 'atoz';
-  default: true;
-  color-scheme: light;
-  --color-base-100: #ffffff;
-  --color-base-200: #fafaf9;
-  --color-base-300: #e7e5e4;
-  --color-base-content: #111827;
-  --color-primary: #101b2d;
-  --color-primary-content: #ffffff;
-  --color-secondary: #f4b323;
-  --color-secondary-content: #111827;
-  --color-accent: #f4b323;
-  --color-accent-content: #111827;
-  --color-neutral: #101b2d;
-  --color-neutral-content: #ffffff;
-  --color-info: #101b2d;
-  --color-info-content: #ffffff;
-  --color-success: #16805d;
-  --color-success-content: #ffffff;
-  --color-warning: #f4b323;
-  --color-warning-content: #111827;
-  --color-error: #b42318;
-  --color-error-content: #ffffff;
-  --radius-selector: 0.25rem;
-  --radius-field: 0.375rem;
-  --radius-box: 0.5rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/Manrope-var.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ------------------------------------------------------------------
@@ -55,11 +40,13 @@
   --color-gold: #f4b323;
   --color-gold-deep: #d49c1e; /* hover backgrounds only — 2.45:1 on white */
   --color-gold-ink: #8a6100; /* small accent TEXT on light — 5.54:1 on white */
-  --color-surface: #fafaf9; /* warm stone (premium) — replaces cool gray */
+  --color-surface: #fafaf9; /* warm stone (premium) — all tinted light sections */
   --color-ink: #111827;
   --color-muted: #4b5563;
   --color-line: #e7e5e4; /* warm border pairing with stone surface */
   --color-line-strong: #d6d3d1; /* hover/pressed borders */
+  --color-bronze: #a16207; /* second metal — ~4.7:1 on white */
+  --color-emerald-bright: #34d399; /* confirmed/success on deep navy */
   --color-ok: #16805d;
 
   --font-sans:
@@ -72,14 +59,21 @@
 
 @layer base {
   html {
-    /* NOTE: no CSS scroll-behavior here — it fights GSAP ScrollSmoother.
-       Anchor jumps are eased by the smoother itself; native under reduced motion. */
+    /* NOTE: no global CSS scroll-behavior — it fights GSAP ScrollSmoother
+       on desktop. Applied only on the touch path (see SmoothScroll.jsx)
+       so anchor jumps ease like the desktop smoother. */
     /* Clearance for the fixed navigation */
     scroll-padding-top: 4.5rem;
   }
 
+  /* Touch devices (no ScrollSmoother): eased anchor jumps, native
+     momentum for finger scrolling. */
+  html.native-smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: var(--color-base-100);
+    background-color: #ffffff;
     color: var(--color-muted);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -169,12 +163,26 @@
     border-color: var(--color-line-strong);
   }
 
-  /* Physical lift on interactive cards — momentum curve, soft navy shadow */
+  /* Physical lift on interactive cards — momentum curve, soft navy shadow.
+     Gold hairline reveals along the top edge on hover (machined detail). */
   .card-lift {
+    position: relative;
     transition:
       border-color 0.3s ease,
       box-shadow 0.3s ease,
       transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-lift::before {
+    content: '';
+    position: absolute;
+    inset: -1px -1px auto -1px;
+    height: 2px;
+    border-radius: 0.5rem 0.5rem 0 0;
+    background: linear-gradient(to right, transparent, var(--color-gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
   }
 
   .card-lift:hover {
@@ -183,18 +191,37 @@
     box-shadow: 0 18px 40px -22px rgb(16 27 45 / 0.35);
   }
 
-  /* Same lift tuned for navy sections */
-  .card-lift-dark {
-    transition:
-      border-color 0.3s ease,
-      box-shadow 0.3s ease,
-      transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  .card-lift:hover::before {
+    opacity: 1;
   }
 
-  .card-lift-dark:hover {
-    transform: translateY(-4px);
-    border-color: rgb(244 179 35 / 0.35);
-    box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.55);
+  /* Non-interactive surface — kills the hover affordance so a static
+     card never pretends to be clickable. */
+  .card-static,
+  .card-static:hover {
+    transform: none;
+    border-color: var(--color-line);
+    box-shadow: none;
+  }
+
+  /* Blueprint plate — designed empty state for pending galleries.
+     Fine navy grid on warm stone, gold hairline frame. */
+  .blueprint-panel {
+    background-color: var(--color-surface);
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgb(16 27 45 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(16 27 45 / 0.05) 1px, transparent 1px),
+      linear-gradient(to right, rgb(244 179 35 / 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(244 179 35 / 0.14) 1px, transparent 1px);
+    background-size:
+      28px 28px,
+      28px 28px,
+      112px 112px,
+      112px 112px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 75%);
   }
 
   /* Engraved hairline divider (hero top, footer top) */
@@ -214,6 +241,12 @@
     font-weight: 800;
     letter-spacing: -0.01em;
     color: var(--color-navy);
+  }
+
+  /* Navbar depth after scroll — class toggled from JS (Navbar.jsx) so
+     the header never re-renders on the scroll path. */
+  .header-scrolled {
+    box-shadow: 0 14px 34px -16px rgb(11 18 32 / 0.65);
   }
 
   /* Slow industrial marquee — outlined display type, decorative only.
@@ -240,6 +273,27 @@
     white-space: nowrap;
     color: transparent;
     -webkit-text-stroke: 1px rgb(244 179 35 / 0.55);
+  }
+
+  /* Alternate words pick up a cool white stroke for rhythm (0.5 keeps
+     ≥3:1 against navy for large display type — axe-checked) */
+  .marquee-track > span:nth-child(even) .marquee-word {
+    -webkit-text-stroke-color: rgb(255 255 255 / 0.5);
+  }
+
+  /* Double engraved rule under the footer top hairline */
+  .footer-double-rule::after {
+    content: '';
+    position: absolute;
+    inset: 3px 0 auto 0;
+    height: 1px;
+    background-image: linear-gradient(
+      to right,
+      transparent,
+      rgb(255 255 255 / 0.1),
+      transparent
+    );
+    pointer-events: none;
   }
 }
 

@@ -14,7 +14,7 @@ export default function Services() {
         <SectionHeading
           eyebrow="What we do"
           title="Services"
-          description="Engraving services tailored to your item and requirement. Confirm the current service list with us before ordering."
+          description="Engraving services tailored to your item and requirement — in Kolkata, confirmed with you directly before ordering."
         />
 
         <Reveal as="ul" stagger={0.1} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

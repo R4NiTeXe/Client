@@ -26,7 +26,7 @@ export default function WhyChooseUs() {
   return (
     <section
       id="why-us"
-      className="scroll-mt-16 bg-navy py-16 text-white sm:scroll-mt-[4.5rem] sm:py-20 lg:py-24"
+      className="scroll-mt-16 bg-gradient-to-b from-navy-soft/50 via-navy to-deep py-16 text-white sm:scroll-mt-[4.5rem] sm:py-20 lg:py-24"
     >
       <Container>
         <SectionHeading
@@ -52,7 +52,7 @@ export default function WhyChooseUs() {
                   </span>
                 ) : null}
                 <h3 className="mt-5 font-display text-lg font-bold text-white">{item.title}</h3>
-                <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/70">{item.body}</p>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/70">{item.body}</p>
               </li>
             ))}
           </Reveal>

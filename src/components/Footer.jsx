@@ -8,6 +8,7 @@ const LINKS = [
   { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
   { href: '#work', label: 'Our Work' },
+  { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -20,7 +21,7 @@ export default function Footer() {
   const address = formatAddress()
 
   return (
-    <footer className="relative bg-deep py-10 text-white/70">
+    <footer className="footer-double-rule relative bg-deep py-10 text-white/70">
       <div aria-hidden="true" className="hairline-engraved absolute inset-x-0 top-0 h-px" />
       <Container className="flex flex-col gap-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">

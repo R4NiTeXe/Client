@@ -1,13 +1,20 @@
 {
   "name": "AtoZ Engraving Company — Engraving Services in Kolkata",
   "short_name": "AtoZ Engraving",
+  "description": "Custom engraving, personalised gifts, nameplates & signage, and bulk orders in Kolkata.",
+  "lang": "en",
+  "dir": "ltr",
   "icons": [
     { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "theme_color": "#101B2D",
   "background_color": "#101B2D",
-  "display": "browser",
-  "start_url": "."
+  "display": "standalone",
+  "orientation": "any",
+  "scope": "/",
+  "id": "/",
+  "start_url": "/"
 }

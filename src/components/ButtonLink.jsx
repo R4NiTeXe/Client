@@ -10,7 +10,7 @@ const VARIANTS = {
   navy: 'bg-navy text-white font-semibold hover:bg-deep border border-transparent',
   // Outline for dark backgrounds (hero, footer).
   outlineLight:
-    'bg-transparent text-white font-semibold border border-white/30 hover:border-white/60 hover:bg-white/10',
+    'bg-transparent text-white font-semibold border border-white/30 hover:border-gold/50 hover:bg-gold/10 hover:text-gold',
   // Outline for light backgrounds.
   outlineDark:
     'bg-transparent text-navy font-semibold border border-navy/30 hover:border-navy hover:bg-navy hover:text-white',

@@ -21,10 +21,12 @@ export const site = {
   description:
     'Custom engraving, personalised gifts, nameplates & signage, and bulk orders in Kolkata. Call or WhatsApp AtoZ Engraving — every detail confirmed directly with you.',
   themeColor: '#101B2D',
-  // Set once the final domain is confirmed (Phase 7/8). Leave empty
-  // until then so no incorrect canonical URL is published. When set,
-  // Seo.jsx injects canonical, og:url, and absolute og:image tags.
-  canonicalUrl: '',
+  // Canonical origin. Priority: explicit value below → VITE_SITE_URL env
+  // → empty (no canonical/og:url published until a real domain exists).
+  // When set, Seo.jsx injects canonical, og:url, absolute og:image, and
+  // upgrades the Twitter card to summary_large_image.
+  // Set VITE_SITE_URL=https://your-domain.example in .env (see .env.example).
+  canonicalUrl: import.meta.env.VITE_SITE_URL ?? '',
 }
 
 export const company = {
@@ -42,10 +44,10 @@ export const company = {
   // tolerances, turnaround times, and industries served are banned).
   hero: {
     status: 'confirmed', // approved in Phase 7 sign-off
-    eyebrow: 'Engraving Services',
-    heading: 'Engraving services for personal, business, and gift requirements',
+    eyebrow: 'Engraving Services · Kolkata',
+    heading: 'Engraving services in Kolkata, confirmed with you before we cut',
     subheading:
-      'Tell us what you need engraved. We confirm the details with you directly — by phone, WhatsApp, or email — and take it from there.',
+      'Personal, business, and gift engraving — tell us what you need, and we confirm every detail with you directly by phone, WhatsApp, or email. No online forms, no guesswork.',
     primaryCta: 'Request a Quote',
     secondaryCta: 'View Our Work',
   },
@@ -54,7 +56,7 @@ export const company = {
   about: {
     status: 'confirmed', // approved in Phase 7 sign-off
     heading: 'Precision engraving, handled with care',
-    body: 'AtoZ Engraving Company provides engraving services for personal, business, and gift requirements. Share what you need engraved, and we will confirm the details with you directly.',
+    body: 'AtoZ Engraving Company provides engraving services for personal, business, and gift requirements in Kolkata. Share what you need engraved, and we will confirm the details with you directly — by phone, WhatsApp, or email — before any work starts.',
   },
   // Approved differentiators only. Empty until the client supplies
   // them — the Why Choose Us section falls back to process-oriented

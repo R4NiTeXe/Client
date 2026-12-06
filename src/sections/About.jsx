@@ -10,7 +10,7 @@ import { company } from '../data/company.js'
  */
 function NameplatePlaceholder() {
   return (
-    <figure className="card-surface relative overflow-hidden p-8 sm:p-10" data-speed="1.05">
+    <figure className="card-surface card-static relative overflow-hidden p-8 sm:p-10" data-speed="1.05">
       {/* Corner screws */}
       <span aria-hidden="true" className="absolute left-3 top-3 size-1.5 rounded-full bg-line" />
       <span aria-hidden="true" className="absolute right-3 top-3 size-1.5 rounded-full bg-line" />
@@ -44,7 +44,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-16 overflow-hidden bg-white py-16 sm:scroll-mt-[4.5rem] sm:py-20 lg:py-24"
+      className="scroll-mt-16 overflow-hidden bg-surface py-16 sm:scroll-mt-[4.5rem] sm:py-20 lg:py-24"
     >
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">

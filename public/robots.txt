@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
-# Sitemap is added after the final domain is confirmed.
+# Sitemap — uncomment and set the real origin once the domain is confirmed
+# (see the TODO at the top of public/sitemap.xml):
+# Sitemap: https://YOUR-DOMAIN.example/sitemap.xml

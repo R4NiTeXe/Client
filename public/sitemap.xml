@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap for AtoZ Engraving Company.
+
+  TODO (Phase 8 — blocks on client domain confirmation):
+    1. Replace https://YOUR-DOMAIN.example with the real origin
+       (no trailing slash on the origin, path stays "/").
+    2. Uncomment the "Sitemap:" line in public/robots.txt.
+    3. Submit https://YOUR-DOMAIN.example/sitemap.xml in Google Search Console.
+
+  Single-page site: only "/" is indexable. Section anchors (#about, #services…)
+  are navigation, not separate URLs — do not list them here.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://YOUR-DOMAIN.example/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

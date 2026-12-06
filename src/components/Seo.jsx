@@ -1,66 +1,36 @@
 import { useEffect } from 'react'
-import { site, company, contact } from '../data/company.js'
-import { mapHref } from '../lib/contact.js'
+import { site, company } from '../data/company.js'
+import { faqs } from '../data/faq.js'
 
 /**
  * Keeps document metadata in sync with the single source of truth
- * (src/data/company.js) and injects LocalBusiness structured data.
- * Static fallbacks for the critical tags live in index.html — this
- * component keeps them in sync and adds the domain-dependent tags
- * (canonical, og:url, absolute og:image) once a domain is confirmed.
+ * (src/data/company.js) and injects FAQPage structured data.
+ * Static fallbacks for the critical tags — including the single
+ * LocalBusiness + WebSite entities — live in index.html so no-JS
+ * crawlers always see them. This component only adds the domain-
+ * dependent tags (canonical, og:url, absolute og:image) once a
+ * domain is confirmed, plus FAQPage (page-specific, JS-safe).
  *
  * Structured data contains ONLY verified facts: fields still "pending"
  * are omitted entirely. No address, phone, hours, ratings, or reviews
- * are ever fabricated.
+ * are ever fabricated. Do NOT re-inject LocalBusiness here — the static
+ * block in index.html is the canonical instance (no duplicates).
  */
 
-function buildStructuredData() {
-  const data = {
+function buildFaqStructuredData() {
+  if (!faqs.length) return null
+  return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: company.name,
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
   }
-
-  if (company.about.status === 'confirmed') {
-    data.description = company.about.body.replace(/\s*\[DRAFT[^\]]*\]\s*/, '').trim()
-  }
-
-  if (contact.phone.status === 'confirmed' && contact.phone.e164) {
-    data.telephone = `+${String(contact.phone.e164).replace(/\D/g, '')}`
-  }
-
-  if (contact.email.status === 'confirmed' && contact.email.address) {
-    data.email = contact.email.address
-  }
-
-  if (contact.address.status === 'confirmed') {
-    const address = contact.address
-    data.address = {
-      '@type': 'PostalAddress',
-      ...(address.line1 && { streetAddress: [address.line1, address.line2].filter(Boolean).join(', ') }),
-      ...(address.locality && { addressLocality: address.locality }),
-      ...(address.city && { addressRegion: address.city }),
-      ...(address.pin && { postalCode: address.pin }),
-      addressCountry: 'IN',
-    }
-    const map = mapHref()
-    if (map) data.hasMap = map
-  }
-
-  if (contact.hours.status === 'confirmed' && contact.hours.spec) {
-    data.openingHoursSpecification = {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: contact.hours.spec.dayOfWeek,
-      opens: contact.hours.spec.opens,
-      closes: contact.hours.spec.closes,
-    }
-  }
-
-  if (site.canonicalUrl) {
-    data.url = site.canonicalUrl
-  }
-
-  return data
 }
 
 const setMeta = (selector, attr, key, content) => {
@@ -97,25 +67,32 @@ export default function Seo() {
     setMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_IN')
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', site.title)
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', site.description)
-    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card',
-      site.canonicalUrl ? 'summary_large_image' : 'summary')
+    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image')
 
-    // Domain-dependent tags — only published once a real canonical URL exists.
+    // Domain-dependent tags — only published once a real origin exists
+    // (site.canonicalUrl ← VITE_SITE_URL env, or hardcoded later).
     if (site.canonicalUrl) {
       const url = site.canonicalUrl.replace(/\/+$/, '')
+      const ogImage = `${url}/og-cover.png`
       setCanonical(url)
       setMeta('meta[property="og:url"]', 'property', 'og:url', url)
-      setMeta('meta[property="og:image"]', 'property', 'og:image', `${url}/og-cover.png`)
-      setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', `${url}/og-cover.png`)
+      setMeta('meta[property="og:image"]', 'property', 'og:image', ogImage)
+      setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt',
+        'AtoZ Engraving Company — engraving services in Kolkata')
+      setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage)
     }
 
-    const script = document.createElement('script')
-    script.type = 'application/ld+json'
-    script.textContent = JSON.stringify(buildStructuredData())
-    document.head.appendChild(script)
+    const faqData = buildFaqStructuredData()
+    const faqScript = faqData
+      ? Object.assign(document.createElement('script'), {
+          type: 'application/ld+json',
+          textContent: JSON.stringify(faqData),
+        })
+      : null
+    if (faqScript) document.head.appendChild(faqScript)
 
     return () => {
-      script.remove()
+      faqScript?.remove()
     }
   }, [])
 

@@ -85,7 +85,7 @@ export default function Hero() {
     <section
       ref={rootRef}
       id="home"
-      className="relative scroll-mt-16 overflow-hidden bg-navy text-white sm:scroll-mt-[4.5rem]"
+      className="relative scroll-mt-16 overflow-hidden bg-gradient-to-b from-navy-soft via-navy to-navy text-white sm:scroll-mt-[4.5rem]"
     >
       {/* Outer layer: scroll parallax (smoother effects). Inner layer: pointer
           drift. Two elements so the two systems never fight over one transform. */}
@@ -130,8 +130,8 @@ export default function Hero() {
         </div>
 
         <p className="mt-2 text-sm text-white/60" data-hero-item>
-          Call, WhatsApp, or email — you will reach us directly. Details are in the contact
-          section.
+          Call, WhatsApp, or email — you will reach us directly. No forms, no call centre —
+          details are in the contact section.
         </p>
       </Container>
 

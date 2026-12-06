@@ -1,18 +1,21 @@
-import { Fragment, useRef } from 'react'
-import { motion, useInView, useReducedMotion } from 'motion/react'
+import { Fragment, useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { prefersReducedMotion, EASE_SETTLE } from '../lib/motion.js'
 
-const EASE = [0.16, 1, 0.3, 1]
+gsap.registerPlugin(ScrollTrigger)
 
 /**
- * Word-by-word masked text reveal, driven by motion.
+ * Word-by-word masked text reveal, driven by GSAP (site's single
+ * animation stack — no motion/react).
  *
- * The IntersectionObserver watches the OUTER mask element — never the
- * translated inner span (it sits fully outside the clip box, so it would
- * never reach the visibility threshold). The inner spans then rise from
- * the mask once the heading scrolls into view, and hold.
+ * The ScrollTrigger watches the OUTER mask element — never the
+ * translated inner span (it sits fully outside the clip box, so it
+ * would never cross the start line). Inner spans then rise from the
+ * mask once the heading scrolls into view, and hold (clearProps).
  *
- * Accessibility: aria-label carries the full string; split fragments are
- * aria-hidden. Reduced motion renders plain text.
+ * Accessibility: aria-label carries the full string; split fragments
+ * are aria-hidden. Reduced motion renders plain text.
  */
 export default function WordReveal({
   text,
@@ -22,12 +25,32 @@ export default function WordReveal({
   stagger = 0.045,
   amount = 0.35,
 }) {
-  const reduce = useReducedMotion()
   const rootRef = useRef(null)
-  const inView = useInView(rootRef, { once: true, amount })
   const words = String(text).split(/\s+/).filter(Boolean)
 
-  if (reduce) return <Tag className={className}>{text}</Tag>
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return undefined
+    const ctx = gsap.context(() => {
+      const inners = rootRef.current.querySelectorAll('[data-word-inner]')
+      if (!inners.length) return
+      gsap.from(inners, {
+        yPercent: 115,
+        duration: 0.7,
+        ease: EASE_SETTLE,
+        stagger,
+        delay,
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: `top ${Math.round((1 - amount) * 100)}%`,
+          once: true,
+        },
+      })
+    }, rootRef)
+    return () => ctx.revert()
+  }, [text, delay, stagger, amount])
+
+  if (prefersReducedMotion()) return <Tag className={className}>{text}</Tag>
 
   return (
     <Tag ref={rootRef} className={className} aria-label={text}>
@@ -38,15 +61,9 @@ export default function WordReveal({
             aria-hidden="true"
             className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]"
           >
-            <motion.span
-              className="inline-block"
-              variants={{ hidden: { y: '115%' }, shown: { y: '0%' } }}
-              initial="hidden"
-              animate={inView ? 'shown' : 'hidden'}
-              transition={{ duration: 0.7, ease: EASE, delay: delay + index * stagger }}
-            >
+            <span data-word-inner className="inline-block">
               {word}
-            </motion.span>
+            </span>
           </span>
         </Fragment>
       ))}

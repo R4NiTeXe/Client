@@ -1,15 +1,18 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import WordReveal from './WordReveal.jsx'
+import { prefersReducedMotion, EASE_SETTLE } from '../lib/motion.js'
 
-const EASE = [0.16, 1, 0.3, 1]
+gsap.registerPlugin(ScrollTrigger)
 
 /**
  * Shared section header: eyebrow label + split-word title + optional lead.
  * `tone` switches colour for dark sections; alignment is opt-in.
  *
- * Motion: eyebrow and lead rise/fade in on first view; the title reveals
- * word-by-word from a mask. All triggers fire once; reduced motion shows
- * everything immediately.
+ * Motion (GSAP only — one animation stack site-wide): eyebrow and lead
+ * rise/fade in on first view; the title reveals word-by-word from a mask.
+ * All triggers fire once; reduced motion shows everything immediately.
  */
 export default function SectionHeading({
   eyebrow,
@@ -21,25 +24,42 @@ export default function SectionHeading({
   className = '',
 }) {
   const isDark = tone === 'dark'
-  const reduce = useReducedMotion()
+  const rootRef = useRef(null)
   const alignment = align === 'center' ? 'items-center text-center' : 'items-start text-left'
 
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return undefined
+    const ctx = gsap.context(() => {
+      const targets = rootRef.current.querySelectorAll('[data-heading-fade]')
+      if (!targets.length) return
+      gsap.from(targets, {
+        autoAlpha: 0,
+        y: 14,
+        duration: 0.65,
+        ease: EASE_SETTLE,
+        stagger: 0.18,
+        clearProps: 'all',
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: 'top 85%',
+          once: true,
+        },
+      })
+    }, rootRef)
+    return () => ctx.revert()
+  }, [eyebrow, description])
+
+  const reduce = prefersReducedMotion()
+
   return (
-    <div className={`flex flex-col gap-3 ${alignment} ${className}`}>
+    <div ref={rootRef} className={`flex flex-col gap-3 ${alignment} ${className}`}>
       {eyebrow ? (
-        reduce ? (
-          <span className={`eyebrow ${isDark ? 'text-gold' : ''}`}>{eyebrow}</span>
-        ) : (
-          <motion.span
-            className={`eyebrow ${isDark ? 'text-gold' : ''}`}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.6, ease: EASE }}
-          >
-            {eyebrow}
-          </motion.span>
-        )
+        <span
+          data-heading-fade={reduce ? undefined : ''}
+          className={`eyebrow ${isDark ? 'text-gold' : ''}`}
+        >
+          {eyebrow}
+        </span>
       ) : null}
 
       <WordReveal
@@ -49,19 +69,12 @@ export default function SectionHeading({
       />
 
       {description ? (
-        reduce ? (
-          <p className={`max-w-2xl text-lead ${isDark ? 'text-white/75' : ''}`}>{description}</p>
-        ) : (
-          <motion.p
-            className={`max-w-2xl text-lead ${isDark ? 'text-white/75' : ''}`}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.18 }}
-          >
-            {description}
-          </motion.p>
-        )
+        <p
+          data-heading-fade={reduce ? undefined : ''}
+          className={`max-w-2xl text-lead ${isDark ? 'text-white/75' : ''}`}
+        >
+          {description}
+        </p>
       ) : null}
     </div>
   )

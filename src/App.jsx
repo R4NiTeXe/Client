@@ -3,12 +3,14 @@ import Footer from './components/Footer.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
 import Marquee from './components/Marquee.jsx'
 import SmoothScroll from './components/SmoothScroll.jsx'
+import TrustStrip from './components/TrustStrip.jsx'
 import Seo from './components/Seo.jsx'
 import Hero from './sections/Hero.jsx'
 import About from './sections/About.jsx'
 import Services from './sections/Services.jsx'
 import Portfolio from './sections/Portfolio.jsx'
 import WhyChooseUs from './sections/WhyChooseUs.jsx'
+import Faq from './sections/Faq.jsx'
 import Contact from './sections/Contact.jsx'
 import { services } from './data/services.js'
 
@@ -40,6 +42,8 @@ export default function App() {
           <Services />
           <Portfolio />
           <WhyChooseUs />
+          <TrustStrip />
+          <Faq />
           <Contact />
         </main>
 

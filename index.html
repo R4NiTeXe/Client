@@ -8,10 +8,13 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101B2D" />
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    />
+    <meta name="author" content="AtoZ Engraving Company" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="color-scheme" content="light" />
+    <!-- iOS standalone web app -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AtoZ Engraving" />
     <title>AtoZ Engraving Company — Engraving Services in Kolkata</title>
     <meta
       name="description"
@@ -24,20 +27,56 @@
     <meta property="og:title" content="AtoZ Engraving Company — Engraving Services in Kolkata" />
     <meta
       property="og:description"
-      content="Custom engraving, personalised gifts, nameplates & signage, and bulk orders in Kolkata. Call or WhatsApp AtoZ Engraving."
+      content="Custom engraving, personalised gifts, nameplates & signage, and bulk orders in Kolkata. Call or WhatsApp AtoZ Engraving — every detail confirmed directly with you."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AtoZ Engraving Company — Engraving Services in Kolkata" />
     <meta
       name="twitter:description"
-      content="Custom engraving, personalised gifts, nameplates & signage, and bulk orders in Kolkata. Call or WhatsApp AtoZ Engraving."
+      content="Custom engraving, personalised gifts, nameplates & signage, and bulk orders in Kolkata. Call or WhatsApp AtoZ Engraving — every detail confirmed directly with you."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="twitter:image" content="/og-cover.png" />
+    <meta name="twitter:image:alt" content="AtoZ Engraving Company — engraving services in Kolkata" />
+    <meta property="og:image" content="/og-cover.png" />
+    <meta property="og:image:alt" content="AtoZ Engraving Company — engraving services in Kolkata" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-roman-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Manrope-var.woff2" crossorigin />
+    <!-- Static structured data — no-JS crawlers and social scrapers see this
+         before (or without) Seo.jsx running. Contains ONLY client-confirmed
+         facts from src/data/company.js. Keep in sync when facts change. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "AtoZ Engraving Company",
+        "description": "Custom engraving, personalised gifts, nameplates & signage, and bulk orders in Kolkata. Call or WhatsApp AtoZ Engraving — every detail confirmed directly with you.",
+        "telephone": "+918017266401",
+        "email": "tarunmaityatoz@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "19H/H2 Harish Neogi Road, Muchi Bazar Clock Tower",
+          "addressLocality": "Ultodanga",
+          "addressRegion": "Kolkata",
+          "postalCode": "700067",
+          "addressCountry": "IN"
+        },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=19H%2FH2%20Harish%20Neogi%20Road%2C%20Muchi%20Bazar%20Clock%20Tower%2C%20Ultodanga%2C%20Kolkata%20700067",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "10:00",
+          "closes": "20:00"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "AtoZ Engraving Company",
+        "description": "Engraving services in Kolkata — custom engraving, personalised gifts, nameplates & signage, and bulk orders."
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
